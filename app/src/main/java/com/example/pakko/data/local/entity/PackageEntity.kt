@@ -18,4 +18,5 @@ data class PackageEntity(
     val status: PackageStatus,
     val createdAt: Long,
     val lastUpdated: Long,
+    val estimatedDelivery: Long? = null,
 )

@@ -16,4 +16,6 @@ data class TrackingResult(
     val status: PackageStatus,
     /** Full event history, oldest first. */
     val events: List<TrackingEvent>,
+    /** Estimated delivery in epoch millis; null once delivered or if unknown. */
+    val estimatedDelivery: Long?,
 )

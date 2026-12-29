@@ -24,5 +24,6 @@ data class TrackingEventEntity(
     val status: PackageStatus,
     val description: String,
     val location: String?,
+    val detail: String?,
     val timestamp: Long,
 )

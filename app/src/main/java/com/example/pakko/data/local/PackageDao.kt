@@ -14,8 +14,9 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface PackageDao {
 
+    @Transaction
     @Query("SELECT * FROM packages ORDER BY lastUpdated DESC")
-    fun observePackages(): Flow<List<PackageEntity>>
+    fun observePackagesWithEvents(): Flow<List<PackageWithEvents>>
 
     @Transaction
     @Query("SELECT * FROM packages WHERE id = :id")
@@ -41,6 +42,9 @@ interface PackageDao {
 
     @Query("DELETE FROM tracking_events WHERE packageId = :packageId")
     suspend fun deleteEventsFor(packageId: Long)
+
+    @Query("SELECT COUNT(*) FROM tracking_events WHERE packageId = :packageId")
+    suspend fun countEvents(packageId: Long): Int
 
     /** Replaces a package's status and its full event history atomically. */
     @Transaction

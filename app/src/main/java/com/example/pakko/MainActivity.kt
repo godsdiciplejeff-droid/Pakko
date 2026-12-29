@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.example.pakko.ui.navigation.PakkoNavHost
+import com.example.pakko.ui.navigation.PakkoApp
 import com.example.pakko.ui.theme.PakkoTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             PakkoTheme {
-                PakkoNavHost()
+                PakkoApp()
             }
         }
     }

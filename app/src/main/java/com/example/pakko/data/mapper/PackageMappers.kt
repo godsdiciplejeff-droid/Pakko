@@ -1,8 +1,10 @@
 package com.example.pakko.data.mapper
 
+import com.example.pakko.data.local.entity.AlertEntity
 import com.example.pakko.data.local.entity.PackageEntity
 import com.example.pakko.data.local.entity.PackageWithEvents
 import com.example.pakko.data.local.entity.TrackingEventEntity
+import com.example.pakko.domain.model.Alert
 import com.example.pakko.domain.model.TrackedPackage
 import com.example.pakko.domain.model.TrackingEvent
 
@@ -14,6 +16,7 @@ fun PackageEntity.toDomain(events: List<TrackingEvent> = emptyList()) = TrackedP
     status = status,
     createdAt = createdAt,
     lastUpdated = lastUpdated,
+    estimatedDelivery = estimatedDelivery,
     events = events,
 )
 
@@ -22,6 +25,7 @@ fun TrackingEventEntity.toDomain() = TrackingEvent(
     status = status,
     description = description,
     location = location,
+    detail = detail,
     timestamp = timestamp,
 )
 
@@ -34,5 +38,16 @@ fun TrackingEvent.toEntity(packageId: Long) = TrackingEventEntity(
     status = status,
     description = description,
     location = location,
+    detail = detail,
     timestamp = timestamp,
+)
+
+fun AlertEntity.toDomain() = Alert(
+    id = id,
+    packageId = packageId,
+    status = status,
+    title = title,
+    message = message,
+    timestamp = timestamp,
+    isRead = isRead,
 )
