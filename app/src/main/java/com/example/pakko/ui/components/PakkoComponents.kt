@@ -19,10 +19,22 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,9 +68,17 @@ fun PakkoCard(
     }
 }
 
-/** App header: logo + wordmark on the left, "N active" pill on the right. */
+/**
+ * App header: logo + wordmark on the left, "N active" pill on the right, and an account menu
+ * (signed-in email + sign out) when [onSignOut] is provided.
+ */
 @Composable
-fun PakkoHeader(activeCount: Int, modifier: Modifier = Modifier) {
+fun PakkoHeader(
+    activeCount: Int,
+    modifier: Modifier = Modifier,
+    accountEmail: String? = null,
+    onSignOut: (() -> Unit)? = null,
+) {
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -79,6 +99,38 @@ fun PakkoHeader(activeCount: Int, modifier: Modifier = Modifier) {
                 content = MaterialTheme.colorScheme.onPrimaryContainer,
                 showDot = true,
                 dotColor = MaterialTheme.colorScheme.tertiary,
+            )
+        }
+        if (onSignOut != null) {
+            AccountMenu(accountEmail, onSignOut)
+        }
+    }
+}
+
+@Composable
+private fun AccountMenu(email: String?, onSignOut: () -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { expanded = true }) {
+            Icon(Icons.Outlined.AccountCircle, contentDescription = "Account")
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            if (email != null) {
+                Text(
+                    email,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            }
+            DropdownMenuItem(
+                text = { Text("Sign out") },
+                leadingIcon = { Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null) },
+                onClick = {
+                    expanded = false
+                    onSignOut()
+                },
             )
         }
     }
