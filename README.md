@@ -18,7 +18,7 @@ Pakko lets you paste a tracking number, automatically detects the carrier, and f
 
 | Sign in | Track | Package detail | Alerts | History |
 |:---:|:---:|:---:|:---:|:---:|
-| <img src="Screenshot_20261231_095444.png" width="180"/> | <img src="docs/screenshots/track.png" width="180"/> | <img src="docs/screenshots/detail.png" width="180"/> | <img src="docs/screenshots/alerts.png" width="180"/> | <img src="docs/screenshots/history.png" width="180"/> |
+| <img src="Screenshot_20261231_095444.png" width="180"/> | <img src="Screenshot_20261231_095444.png" width="180"/> | <img src="Screenshot_20261231_095758.png" width="180"/> | <img src="Screenshot_20261231_095818.png" width="180"/> | <img src="Screenshot_20261231_095827.png" width="180"/> |
 
 ---
 
