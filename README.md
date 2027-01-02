@@ -200,4 +200,4 @@ I'm an Android developer focused on clean architecture and polished, user-friend
 
 - GitHub: [@godsdiciplejeff-droid](https://github.com/godsdiciplejeff-droid)
 - LinkedIn: _add your link_
-- Email: _add your email_
+- Email: jeffjr25@icloud.com
